@@ -40,7 +40,8 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 function handle_phpmailer( &$phpmailer ) {
 	require_once __DIR__ . '/classes/class-resend-phpmailer.php';
 
-	$resend         = new Resend_PHPMailer();
+	// With exceptions on, like core's own instance, so wp_mail() can report a failure.
+	$resend         = new Resend_PHPMailer( true );
 	$resend->Mailer = 'resend';
 
 	$old_phpmailer   = $phpmailer;
@@ -48,6 +49,7 @@ function handle_phpmailer( &$phpmailer ) {
 	$old_cc          = $old_phpmailer->getCcAddresses();
 	$old_bcc         = $old_phpmailer->getBccAddresses();
 	$old_reply_to    = $old_phpmailer->getReplyToAddresses();
+	$old_headers     = $old_phpmailer->getCustomHeaders();
 	$old_attachments = $old_phpmailer->getAttachments();
 
 	$phpmailer              = $resend;
@@ -89,6 +91,15 @@ function handle_phpmailer( &$phpmailer ) {
 	 */
 	foreach ( $old_reply_to as $reply_to ) {
 		$phpmailer->addReplyTo( $reply_to[0], $reply_to[1] );
+	}
+
+	/**
+	 * Add custom headers
+	 *
+	 * @var array<int, array{ 0: string, 1: string }> $old_headers
+	 */
+	foreach ( $old_headers as $header ) {
+		$phpmailer->addCustomHeader( $header[0], $header[1] );
 	}
 
 	/**
