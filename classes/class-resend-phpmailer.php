@@ -148,7 +148,7 @@ class Resend_PHPMailer extends \PHPMailer\PHPMailer\PHPMailer {
 			 *     7: string
 			 * } $attachment
 			 */
-			$content = $attachment[5] ? base64_encode( $attachment[0] ) : $this->encodeFile( $attachment[0] ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Resend needs base64.
+			$content = $attachment[5] ? base64_encode( $attachment[0] ) : $this->encodeFile( $attachment[0] );
 
 			$attachments[] = array(
 				'content'  => $content,
